@@ -2,6 +2,7 @@ package handlers
 
 import (
 	"io"
+	"log"
 	"net/http"
 	"os"
 	"path/filepath"
@@ -22,7 +23,12 @@ func HandleUpload(res http.ResponseWriter, req *http.Request) {
 		return
 	}
 
-	req.ParseMultipartForm(10 << 20) // 10 MB
+	err := req.ParseMultipartForm(10 << 20)
+
+	if err != nil {
+		http.Error(res, "Ошибка при получении файла с формы", http.StatusInternalServerError)
+		return
+	}
 
 	file, hendler, err := req.FormFile("myFile")
 	if err != nil {
@@ -70,7 +76,7 @@ func HandleUpload(res http.ResponseWriter, req *http.Request) {
 	_, err = res.Write([]byte(convertedStr))
 
 	if err != nil {
-		http.Error(res, "Ошибка при записи ответа", http.StatusInternalServerError)
+		log.Fatal("Не удалось отправить ответ сервера :", err)
 		return
 	}
 

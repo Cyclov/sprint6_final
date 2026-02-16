@@ -28,11 +28,6 @@ func CreateServer(lg *log.Logger) *Server {
 		IdleTimeout:  time.Second * 15,
 	}
 
-	err := http.ListenAndServe(":8080", mux)
-	if err != nil {
-		lg.Fatal(err)
-	}
-
 	return &Server{
 		Logger: lg,
 		Server: &srv,
